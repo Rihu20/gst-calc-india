@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "description": "GST rate slabs, rounding and UTGST rules used by gst-calc-india.",
+    "schema_version": "1",
+    "last_verified": "2026-11-27",
+    "sources": {
+      "rate_slabs": "Notification 9/2025-Central Tax (Rate) dated 17-Sep-2025 (GST 2.0 rationalisation effective 22-Sep-2025: main slabs 5% and 18%, 40% for luxury/sin goods); earlier Notification 1/2017-CT(Rate) for 12% and 28%",
+      "special_rates": "0.1% (merchant exporters, Notf 40/2017 & 41/2017-IT(Rate)); 0.25% (rough diamonds); 1.5% (cut & polished diamonds); 3% (gold, silver, jewellery)",
+      "utgst": "Union Territory Goods and Services Tax Act, 2017 Sec 2(8) - UTs without legislature",
+      "inter_state_sez_export": "IGST Act 2017 Sec 7(5) and Sec 16 (zero-rated supply)",
+      "rounding": "CGST Act Sec 170 - tax, interest, penalty rounded to nearest rupee in returns; invoice-level rounding is business practice"
+    }
+  },
+  "allowed_rates": [0, 0.1, 0.25, 1, 1.5, 3, 5, 6, 7.5, 12, 18, 28, 40],
+  "current_main_slabs": [0, 5, 18, 40],
+  "legacy_rates_note": "12% and 28% were merged into 5%/18% (and 40%) from 22-Sep-2025 for most goods; still valid for invoices dated earlier and for some items (e.g. tobacco until compensation cess ends). 1%, 6% and 7.5% are concessional/composition-related rates.",
+  "gst_2_0": {
+    "effective_from": "2025-09-22",
+    "removed_rates": [12, 28],
+    "source": "Notification 9/2025-Central Tax (Rate) dated 17-Sep-2025 (GST 2.0 rate rationalisation)",
+    "last_verified": "2026-11-27",
+    "note": "Used only to WARN when an invoice dated on/after this date uses 12% or 28%; some items (e.g. tobacco) may still be at 28%."
+  },
+  "utgst_codes": ["04", "25", "26", "31", "35", "38", "97"],
+  "foreign_country_code": "96",
+  "rounding": {
+    "tax_decimals": 2,
+    "invoice_total": "nearest",
+    "_invoice_total_options": "nearest | up | down | none"
+  }
+}
